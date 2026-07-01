@@ -1,8 +1,9 @@
-import { Module } from '@nestjs/common';
 import { ProdutosModule } from './produtos/produtos.module';
 import { CategoriasModule } from './categorias/categorias.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { LoggerMiddleware } from './common/middleware/logger.middleware';
 
 @Module({
   imports: [
@@ -37,4 +38,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     CategoriasModule,
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(LoggerMiddleware).forRoutes('*'); //aplica o middleware para todas as rotas da aplicação. O '*' é um coringa que representa todas as rotas.
+  }
+}
