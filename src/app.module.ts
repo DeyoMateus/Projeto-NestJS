@@ -18,12 +18,12 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
-        host: config.get<string>('DB_HOST') || 'localhost',
-        port: config.get<number>('DB_PORT') || 5432,
-        username: config.get<string>('DB_USER') || 'postgres',
-        password: config.get<string>('DB_PASSWORD') || 'postgres',
-        database: config.get<string>('DB_NAME') || 'minha_api',
-        entities: [__dirname + '/**/*.entity.{ts,js'],
+        host: config.get<string>('DB_HOST'),
+        port: config.get<number>('DB_PORT'),
+        username: config.get<string>('DB_USER'),
+        password: String(config.get<string>('DB_PASSWORD')),
+        database: config.get<string>('DB_NAME'),
+        entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: true /*apenas em desenvolvimento O synchronize: true faz com que o TypeORM atualize
                             automaticamente o banco de dados para refletir as mudanças nas suas entidades (tabelas).
                             Em produção utilize migrations*/,

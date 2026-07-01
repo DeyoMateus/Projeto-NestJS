@@ -1,25 +1,20 @@
 import { Injectable } from '@nestjs/common';
-
-//Iterface define o formato de um produto
-export interface Categoria {
-  id: number;
-  nome: string;
-}
+import { Repository } from 'typeorm';
+import { Categoria } from './entities/categoria.entity';
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable() // diz: "NestJS, você pode injetar esse cara em outros lugares"
 export class CategoriasService {
-  //Banco de dados temporario
-  private categorias: Categoria[] = [
-    { id: 1, nome: 'Eletrônicos' },
-    { id: 2, nome: 'Periféricos' },
-    { id: 3, nome: 'Acessórios' },
-  ];
+  constructor(
+    @InjectRepository(Categoria)
+    private readonly categoriaRepository: Repository<Categoria>,
+  ) {}
 
-  findAll(): Categoria[] {
-    return this.categorias;
+  findAll(): Promise<Categoria[]> {
+    return this.categoriaRepository.find();
   }
 
-  findOne(id: number): Categoria | undefined {
-    return this.categorias.find((c) => c.id === id);
+  findOne(id: number): Promise<Categoria | null> {
+    return this.categoriaRepository.findOneBy({ id });
   }
 }

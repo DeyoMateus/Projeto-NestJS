@@ -14,6 +14,6 @@ async function bootstrap() {
   );
 
   await app.listen(process.env.PORT ?? 3000);
-  console.log('Servidor rodando em http://localholst:3000');
+  console.log('Servidor rodando em http://localhost:3000');
 }
 bootstrap().catch(console.error);
