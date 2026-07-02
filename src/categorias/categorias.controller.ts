@@ -9,9 +9,10 @@ import {
   Delete,
 } from '@nestjs/common';
 import { CategoriasService } from './categorias.service';
-import { ApiKeyGuard } from '../common/guards/api-key.guard';
+//import { ApiKeyGuard } from '../common/guards/api-key.guard';substituida pelo token
 import { UpdateCategoriaDto } from './dto/update-categoria.dto';
 import { CreateCategoriaDto } from './dto/create-categoria.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('categorias')
 export class CategoriasController {
@@ -26,12 +27,12 @@ export class CategoriasController {
   findOne(@Param('id') id: string) {
     return this.categoriasService.findOne(Number(id));
   }
-  @UseGuards(ApiKeyGuard)
+  @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() createCategoriaDto: CreateCategoriaDto) {
     return this.categoriasService.create(createCategoriaDto);
   }
-  @UseGuards(ApiKeyGuard)
+  @UseGuards(JwtAuthGuard)
   @Put(':id')
   update(
     @Param('id') id: string,
@@ -43,7 +44,7 @@ export class CategoriasController {
     );
     return { sucesso: atualizado };
   }
-  @UseGuards(ApiKeyGuard)
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   remove(@Param('id') id: string) {
     const removido = this.categoriasService.remove(Number(id));

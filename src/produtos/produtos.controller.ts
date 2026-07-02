@@ -8,17 +8,18 @@ import {
   Body,
   NotFoundException,
   UseGuards,
-  //UseFilters,
+  UseFilters,
 } from '@nestjs/common';
 import { ProdutosService } from './produtos.service';
 import { CreateProdutoDto } from './dto/create-produto.dto';
 import { UpdateProdutoDto } from './dto/update-produto.dto';
-import { ApiKeyGuard } from '../common/guards/api-key.guard';
-//import { HttpExceptionFilter } from '../common/filters/http-exception.filter';
+//import { ApiKeyGuard } from '../common/guards/api-key.guard';
+import { HttpExceptionFilter } from '../common/filters/http-exception.filter';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 //@UseGuards(ApiKeyGuard) //Protege todas as rotas do controller com o guard de API KEY. Se voce quiser proteger apenas uma rota, coloque o @UseGuards() na frente do método da rota.
 @Controller('produtos') // todas as rotas aqui começam com /produtos
-//@UseFilters(new HttpExceptionFilter()) //aplica o filtro de exceções para todas as rotas do controller. Se você quiser aplicar apenas em uma rota, coloque o @UseFilters() na frente do método da rota.
+@UseFilters(new HttpExceptionFilter()) //aplica o filtro de exceções para todas as rotas do controller. Se você quiser aplicar apenas em uma rota, coloque o @UseFilters() na frente do método da rota.
 export class ProdutosController {
   // Injeção de dependência: NestJS entrega o serviço pronto
   //você não cria "new ProdutosService()" - o Nest faz isso
@@ -47,19 +48,19 @@ export class ProdutosController {
 
   // POST /produtos -> cria um novo produto
   // @Body() captura o corpo JSON da requisição
-  @UseGuards(ApiKeyGuard)
+  @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() createProdutoDto: CreateProdutoDto) {
     return this.produtosService.create(createProdutoDto);
   }
-  @UseGuards(ApiKeyGuard)
+  @UseGuards(JwtAuthGuard)
   @Put(':id')
   update(@Param('id') id: string, @Body() updateProdutoDto: UpdateProdutoDto) {
     return this.produtosService.update(Number(id), updateProdutoDto);
   }
 
   //DELETE /produtos/1 -> Remove por ID
-  @UseGuards(ApiKeyGuard)
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   remove(@Param('id') id: string) {
     const removido = this.produtosService.remove(Number(id));

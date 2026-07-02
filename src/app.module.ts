@@ -4,6 +4,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { LoggerMiddleware } from './common/middleware/logger.middleware';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -36,6 +38,9 @@ import { LoggerMiddleware } from './common/middleware/logger.middleware';
     //Módulos da aplicação
     ProdutosModule,
     CategoriasModule,
+    UsersModule,
+    AuthModule,
+    UsersModule,
   ],
 })
 export class AppModule implements NestModule {
