@@ -16,6 +16,8 @@ import { UpdateProdutoDto } from './dto/update-produto.dto';
 //import { ApiKeyGuard } from '../common/guards/api-key.guard';
 import { HttpExceptionFilter } from '../common/filters/http-exception.filter';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { Roles } from '../common/decorators/roles.decorator';
+import { RolesGuard } from '../common/guards/roles.guard';
 
 //@UseGuards(ApiKeyGuard) //Protege todas as rotas do controller com o guard de API KEY. Se voce quiser proteger apenas uma rota, coloque o @UseGuards() na frente do método da rota.
 @Controller('produtos') // todas as rotas aqui começam com /produtos
@@ -60,10 +62,11 @@ export class ProdutosController {
   }
 
   //DELETE /produtos/1 -> Remove por ID
-  @UseGuards(JwtAuthGuard)
+  @Roles(['admin'])
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    const removido = this.produtosService.remove(Number(id));
-    return { sucesso: removido };
+  async remove(@Param('id') id: string) {
+    await this.produtosService.remove(Number(id));
+    return { mensagem: `Produto ${id} removido com sucesso` };
   }
 }
